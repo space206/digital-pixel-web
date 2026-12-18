@@ -1,5 +1,5 @@
 import { condiciones, contacto, empresa, marketingDigital, paginas, servicios } from "@/data/sitio";
-import { notaCambio, textoOrigen, textoPrecio } from "@/lib/precios";
+import { textoPrecio } from "@/lib/precios";
 import { absoluta } from "@/lib/url";
 
 const cabecera = () => [`# ${empresa.nombre}`, "", `> ${empresa.descripcion} ${empresa.ciudad}.`, ""];
@@ -34,8 +34,6 @@ export function llmsTxt(): string {
 export function catalogoMarkdown(): string {
   return [
     ...cabecera(),
-    notaCambio,
-    "",
     ...servicios.flatMap((s) => [
       `## ${s.nombre}`,
       "",
@@ -47,9 +45,7 @@ export function catalogoMarkdown(): string {
         `### ${p.nombre}`,
         "",
         `- Precio: ${textoPrecio(p.precio)}`,
-        ...(textoOrigen(p.precio) ? [`- ${textoOrigen(p.precio)}`] : []),
         `- Incluye: ${p.incluye.join("; ")}`,
-        ...(p.nota ? [`- Nota: ${p.nota}`] : []),
         "",
       ]),
     ]),

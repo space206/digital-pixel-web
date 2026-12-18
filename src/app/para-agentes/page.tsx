@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Migas from "@/components/Migas";
 import { contacto, empresa, servicios } from "@/data/sitio";
-import { notaCambio, textoPrecio } from "@/lib/precios";
+import { textoPrecio } from "@/lib/precios";
 
 export const metadata: Metadata = {
   title: "Para agentes",
@@ -23,7 +23,6 @@ export default function ParaAgentes() {
         <li><a href="/para-agentes.md">Catálogo completo en Markdown</a></li>
         <li><a href="/sitemap.xml">Mapa del sitio (XML)</a></li>
       </ul>
-      <p>{notaCambio}</p>
       {servicios.map((s) => (
         <section key={s.slug}>
           <h2><Link href={`/servicios/${s.slug}`}>{s.nombre}</Link></h2>

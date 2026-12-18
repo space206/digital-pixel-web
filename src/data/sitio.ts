@@ -18,14 +18,8 @@ export const contacto = {
   correo: "jhostinmco@gmail.com",
 };
 
-export const cambio = {
-  monedaOriginal: "COP",
-  nombreMoneda: "pesos colombianos",
-  copPorEur: 3687.14,
-  fecha: "18/12/2026",
-  fechaIso: "2026-12-18",
-  fuente: "open.er-api.com",
-};
+/** Fecha de la última revisión del contenido (lastmod del sitemap). */
+export const actualizado = "2026-12-18";
 
 export const condiciones = [
   "Sin permanencia.",
@@ -41,11 +35,15 @@ export const marketingDigital = [
   "Informes mensuales",
 ];
 
+/** Precios de venta, en euros. */
 export type Precio =
-  /** Importes en la moneda original (COP); los euros se calculan. */
-  | { tipo: "cop"; importe?: number; mensual?: number; desde?: boolean }
-  /** Importes que la web de origen ya publica en euros. */
-  | { tipo: "eur"; importe: number; maximo?: number; periodo: "mes" | "año"; desde?: boolean }
+  | {
+      tipo: "eur";
+      importe?: number;
+      mensual?: number;
+      anual?: { min: number; max: number };
+      desde?: boolean;
+    }
   | { tipo: "consultar" };
 
 export type Plan = {
@@ -53,7 +51,6 @@ export type Plan = {
   nombre: string;
   precio: Precio;
   incluye: string[];
-  nota?: string;
 };
 
 export type Servicio = {
@@ -78,7 +75,7 @@ export const servicios: Servicio[] = [
       {
         id: "web-basica",
         nombre: "Diseño web básico",
-        precio: { tipo: "cop", importe: 600000, mensual: 70000 },
+        precio: { tipo: "eur", importe: 162.73, mensual: 18.98 },
         incluye: [
           "Páginas de inicio, nosotros, contacto, servicios y aviso legal",
           "Contenido preparado para SEO",
@@ -91,14 +88,13 @@ export const servicios: Servicio[] = [
       {
         id: "web-corporativa",
         nombre: "Web corporativa",
-        precio: { tipo: "cop", importe: 1000000, mensual: 100000 },
+        precio: { tipo: "eur", importe: 271.21, mensual: 27.12 },
         incluye: ["Todo lo del plan básico", "Una página por servicio", "Mockup en Figma"],
-        nota: "La cifra publicada en origen contiene una errata; se interpreta como 1.000.000 COP.",
       },
       {
         id: "ecommerce",
         nombre: "Ecommerce",
-        precio: { tipo: "cop", importe: 1500000, desde: true },
+        precio: { tipo: "eur", importe: 406.82, desde: true },
         incluye: [
           "Mockup",
           "Pasarelas de pago",
@@ -112,13 +108,13 @@ export const servicios: Servicio[] = [
       {
         id: "mantenimiento",
         nombre: "Mantenimiento web",
-        precio: { tipo: "eur", importe: 60, periodo: "mes", desde: true },
+        precio: { tipo: "eur", mensual: 60, desde: true },
         incluye: ["Mantenimiento de tu sitio web"],
       },
       {
         id: "renovacion",
         nombre: "Renovación de hosting y dominio",
-        precio: { tipo: "eur", importe: 50, maximo: 90, periodo: "año" },
+        precio: { tipo: "eur", anual: { min: 50, max: 90 } },
         incluye: ["Renovación anual de hosting y dominio"],
       },
     ],
@@ -138,7 +134,7 @@ export const servicios: Servicio[] = [
       {
         id: "auditoria-seo",
         nombre: "Auditoría SEO",
-        precio: { tipo: "cop", importe: 1000000 },
+        precio: { tipo: "eur", importe: 271.21 },
         incluye: ["Auditoría con entrega en 15 a 30 días hábiles"],
       },
       {
@@ -164,27 +160,26 @@ export const servicios: Servicio[] = [
       {
         id: "seo-local-1",
         nombre: "SEO local, 1 ficha",
-        precio: { tipo: "cop", mensual: 250000 },
+        precio: { tipo: "eur", mensual: 67.8 },
         incluye: ["1 ficha de Google Business"],
       },
       {
         id: "seo-local-2",
         nombre: "SEO local, 2 fichas",
-        precio: { tipo: "cop", mensual: 350000 },
+        precio: { tipo: "eur", mensual: 94.92 },
         incluye: ["2 fichas de Google Business"],
       },
       {
         id: "seo-local-3",
         nombre: "SEO local, 3 fichas",
-        precio: { tipo: "cop", mensual: 450000 },
+        precio: { tipo: "eur", mensual: 122.05 },
         incluye: ["3 fichas de Google Business"],
       },
       {
         id: "seo-local-4",
         nombre: "SEO local, 4 fichas",
-        precio: { tipo: "cop", mensual: 500000 },
+        precio: { tipo: "eur", mensual: 135.61 },
         incluye: ["4 fichas de Google Business"],
-        nota: "En origen la cifra aparece con el símbolo €; se interpreta como 500.000 COP.",
       },
     ],
   },
@@ -220,9 +215,8 @@ export const servicios: Servicio[] = [
       {
         id: "software",
         nombre: "Software a medida",
-        precio: { tipo: "cop", importe: 500000, desde: true },
+        precio: { tipo: "eur", importe: 135.61, desde: true },
         incluye: ["Apps Android e iOS y software para empresas"],
-        nota: "En origen este precio inicial figura para software a medida y diseño web.",
       },
     ],
   },

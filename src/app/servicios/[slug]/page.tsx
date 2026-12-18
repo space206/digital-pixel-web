@@ -6,7 +6,6 @@ import Migas from "@/components/Migas";
 import TarjetaPlan from "@/components/TarjetaPlan";
 import { condiciones, empresa, servicios } from "@/data/sitio";
 import { servicio as servicioJsonLd } from "@/lib/jsonld";
-import { notaCambio } from "@/lib/precios";
 
 export const dynamicParams = false;
 
@@ -51,7 +50,6 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
       <div className="rejilla">
         {s.planes.map((p) => <TarjetaPlan key={p.id} plan={p} />)}
       </div>
-      <p className="origen">{notaCambio}</p>
       <h2>Condiciones</h2>
       <ul>
         {condiciones.map((c) => <li key={c}>{c}</li>)}

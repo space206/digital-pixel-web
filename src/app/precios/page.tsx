@@ -4,7 +4,6 @@ import Migas from "@/components/Migas";
 import SelectorPlanes from "@/components/SelectorPlanes";
 import { condiciones, empresa } from "@/data/sitio";
 import { catalogo } from "@/lib/jsonld";
-import { notaCambio } from "@/lib/precios";
 
 // Renderizado en el servidor en cada petición: el filtro ?servicio= se resuelve allí.
 export const dynamic = "force-dynamic";
@@ -21,7 +20,6 @@ export default function Precios() {
     <>
       <Migas elementos={[{ nombre: "Precios", ruta: "/precios" }]} />
       <h1>Precios y planes</h1>
-      <p>{notaCambio}</p>
       <SelectorPlanes generadoEn={generadoEn} />
       <h2>Condiciones</h2>
       <ul>

@@ -10,3 +10,6 @@ next-env.d.ts
 .vercel/
 *.log
 .DS_Store
+
+# notas locales, no se publican
+GUIA-VIDEO.md

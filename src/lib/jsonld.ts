@@ -1,5 +1,5 @@
 import { contacto, empresa, servicios, type Plan, type Servicio } from "@/data/sitio";
-import { aEuros, textoPrecio } from "@/lib/precios";
+import { textoPrecio } from "@/lib/precios";
 import { absoluta } from "@/lib/url";
 
 const idEmpresa = () => `${absoluta("/")}#empresa`;
@@ -30,14 +30,14 @@ function especificacion(valor: number, desde?: boolean, unidad?: "MON" | "ANN", 
 function oferta(plan: Plan) {
   const p = plan.precio;
   const precios =
-    p.tipo === "eur"
-      ? [especificacion(p.importe, p.desde, p.periodo === "mes" ? "MON" : "ANN", p.maximo)]
-      : p.tipo === "cop"
-        ? [
-            ...(p.importe ? [especificacion(aEuros(p.importe), p.desde)] : []),
-            ...(p.mensual ? [especificacion(aEuros(p.mensual), p.desde, "MON")] : []),
-          ]
-        : [];
+    p.tipo === "consultar"
+      ? []
+      : p.anual
+        ? [especificacion(p.anual.min, false, "ANN", p.anual.max)]
+        : [
+            ...(p.importe ? [especificacion(p.importe, p.desde)] : []),
+            ...(p.mensual ? [especificacion(p.mensual, p.desde, "MON")] : []),
+          ];
   return {
     "@type": "Offer",
     name: plan.nombre,
