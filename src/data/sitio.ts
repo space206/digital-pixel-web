@@ -58,6 +58,7 @@ export type Servicio = {
   nombre: string;
   resumen: string;
   detalles: { titulo: string; puntos: string[] }[];
+  seo: { titulo: string; h1: string; descripcion: string };
   planes: Plan[];
 };
 
@@ -71,6 +72,11 @@ export const servicios: Servicio[] = [
       { titulo: "Plataformas", puntos: ["WordPress", "WooCommerce", "Prestashop", "Shopify"] },
       { titulo: "Proceso de trabajo", puntos: ["Formulario", "Reunión", "Cotización y plan", "Desarrollo y entrega"] },
     ],
+    seo: {
+      titulo: "Diseño web y tiendas online en Tarragona",
+      h1: "Diseño web a medida y tiendas online en Tarragona",
+      descripcion: "Webs corporativas y tiendas online en Tarragona con WordPress, WooCommerce, Prestashop o Shopify. Precios claros en euros y sin permanencia.",
+    },
     planes: [
       {
         id: "web-basica",
@@ -130,6 +136,11 @@ export const servicios: Servicio[] = [
       },
       { titulo: "SEO off-page", puntos: ["Backlinks", "Inbound marketing", "Contenidos", "Autoridad"] },
     ],
+    seo: {
+      titulo: "SEO y auditoría web en Tarragona",
+      h1: "Posicionamiento web SEO y auditoría en Tarragona",
+      descripcion: "Mejora tu visibilidad en buscadores con SEO on-page, off-page y auditoría en Tarragona. Sin permanencia y con precios en euros.",
+    },
     planes: [
       {
         id: "auditoria-seo",
@@ -156,6 +167,11 @@ export const servicios: Servicio[] = [
     nombre: "SEO local",
     resumen: "Optimización de tu ficha de Google Business.",
     detalles: [{ titulo: "Qué hacemos", puntos: ["Optimización de fichas de Google Business"] }],
+    seo: {
+      titulo: "SEO local en Tarragona y Google Business",
+      h1: "SEO local en Tarragona para tu ficha de Google",
+      descripcion: "Optimización de fichas de Google Business para negocios de Tarragona. Planes mensuales en euros para 1 a 4 fichas, sin permanencia.",
+    },
     planes: [
       {
         id: "seo-local-1",
@@ -188,6 +204,11 @@ export const servicios: Servicio[] = [
     nombre: "Gestión de redes sociales",
     resumen: "Planificación y creación de contenido para tus redes sociales.",
     detalles: [{ titulo: "Qué hacemos", puntos: ["Planificación de contenido", "Creación de contenido"] }],
+    seo: {
+      titulo: "Redes sociales en Tarragona",
+      h1: "Gestión de redes sociales en Tarragona",
+      descripcion: "Planificación y creación de contenido para las redes sociales de tu negocio en Tarragona. Pide presupuesto sin permanencia.",
+    },
     planes: [
       {
         id: "redes",
@@ -211,6 +232,11 @@ export const servicios: Servicio[] = [
         ],
       },
     ],
+    seo: {
+      titulo: "Software y apps a medida en Tarragona",
+      h1: "Desarrollo de apps y software a medida en Tarragona",
+      descripcion: "Apps Android e iOS y software para empresas en Tarragona: desarrollo a medida, equipo dedicado u outsourcing.",
+    },
     planes: [
       {
         id: "software",
