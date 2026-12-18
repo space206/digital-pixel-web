@@ -28,6 +28,8 @@ o usa `npm ci --include=dev`.
 | `src/lib/jsonld.ts` | Datos estructurados (schema.org) |
 | `src/lib/markdown.ts` | `llms.txt` y `para-agentes.md` |
 | `src/components/SelectorPlanes.tsx` | Componente interactivo hidratado |
+| `src/components/EscenaPixel3D.tsx` | Escena 3D de la portada, solo con CSS y SVG |
+| `src/app/globals.css` | Diseño visual, responsive y animaciones |
 | `src/app/` | Páginas, `sitemap.ts` y `robots.ts` |
 | `.github/workflows/ci.yml` | Integración continua |
 

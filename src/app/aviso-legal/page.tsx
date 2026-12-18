@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AvisoLegal() {
   return (
-    <>
+    <div className="contenedor pagina">
       <Migas elementos={[{ nombre: "Aviso legal", ruta: "/aviso-legal" }]} />
       <h1>Aviso legal</h1>
       <p className="borrador">
@@ -32,6 +32,6 @@ export default function AvisoLegal() {
         Este sitio no incluye formularios, cuentas ni analítica propia. El texto de privacidad está [pendiente]
         de revisión, incluido lo relativo al alojamiento.
       </p>
-    </>
+    </div>
   );
 }

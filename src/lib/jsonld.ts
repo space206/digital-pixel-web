@@ -7,13 +7,14 @@ const idEmpresa = () => `${absoluta("/")}#empresa`;
 export function organizacion() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     "@id": idEmpresa(),
     name: empresa.nombre,
     description: empresa.descripcion,
     url: absoluta("/"),
     email: contacto.correo,
     telephone: contacto.whatsapp.replace(/\s/g, ""),
+    areaServed: empresa.ciudad,
     address: { "@type": "PostalAddress", addressLocality: empresa.ciudad, addressCountry: empresa.pais },
   };
 }
@@ -54,7 +55,7 @@ export function servicio(s: Servicio) {
     description: s.resumen,
     url: absoluta(`/servicios/${s.slug}`),
     areaServed: empresa.ciudad,
-    provider: { "@type": "Organization", "@id": idEmpresa(), name: empresa.nombre },
+    provider: { "@type": "ProfessionalService", "@id": idEmpresa(), name: empresa.nombre },
     hasOfferCatalog: { "@type": "OfferCatalog", name: s.nombre, itemListElement: s.planes.map(oferta) },
   };
 }
